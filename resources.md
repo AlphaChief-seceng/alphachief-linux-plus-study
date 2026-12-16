@@ -21,6 +21,7 @@ title: Resources
 ### Practice
 - [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) for command line practice as a game
 - [Hands on Linux Challenges](https://sadservers.com) Master Linux & DevOps troubleshooting on live servers
+- [Code Academy: Introduction to Linux (4rs)] (https://www.codecademy.com/learn/introduction-to-linux) getting familiar with Linux
 
 ## Lab setup
 
