@@ -10,12 +10,17 @@ title: Resources
 - [CompTIA Linux+ certification page](https://www.comptia.org/certifications/linux) for the exam objectives PDF, exam details and vouchers.
 
 ## Free practice and reference
+### References
 
 - `man` pages on your own system: `man 5 crontab`, `man fstab`, `man systemd.unit`
 - [Arch Wiki](https://wiki.archlinux.org/) for clear explanations of almost every tool, even if you use another distro
 - [Red Hat documentation](https://docs.redhat.com/) for RHEL-family tools like `dnf`, `firewalld` and SELinux
 - [Debian Administrator's Handbook](https://debian-handbook.info/) for Debian-family tools
+- [MIT /missingsemester](https://missing.csail.mit.edu/2026/) courses to help fill the knowledge gap of understanding the SHELL 
+  
+### Practice
 - [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) for command line practice as a game
+- [Hands on Linux Challenges](https://sadservers.com) Master Linux & DevOps troubleshooting on live servers
 
 ## Lab setup
 
