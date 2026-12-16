@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="prompt">$</span> {{ site.title }}</a>
+    <nav>
+      <a href="{{ '/objectives/' | relative_url }}">Objectives</a>
+      <a href="{{ '/notes/' | relative_url }}">Notes</a>
+      <a href="{{ '/cheatsheet/' | relative_url }}">Cheat sheet</a>
+      <a href="{{ '/lab-setup/' | relative_url }}">Lab setup</a>
+      <a href="{{ '/quiz/' | relative_url }}">Practice quiz</a>
+      <a href="{{ '/resources/' | relative_url }}">Resources</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap content">
+{{ content }}
+</main>
+<footer class="wrap foot">
+  <p>Made by classmates, for classmates. Spot a mistake or want to add notes? See <a href="https://github.com/{{ site.github.repository_nwo }}/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
+  <p class="mute">Not affiliated with CompTIA. Always check the official exam objectives.</p>
+</footer>
+</body>
+</html>

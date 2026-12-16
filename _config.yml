@@ -1,0 +1,16 @@
+# Site settings. GitHub Pages reads this file automatically.
+title: Alphachief's Linux+ Study Hub
+description: Shared study notes and practice for the CompTIA Linux+ (XK0-006) exam.
+
+# IMPORTANT: this must match your repository name, with a leading slash.
+# If you name the repo something other than "linux-plus-study", change it here.
+baseurl: "/alphachief-linux-plus-study"
+
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - PUBLISHING.md
