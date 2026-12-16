@@ -26,7 +26,7 @@ title: Resources
 
 
 ### Online Virtual Machines
--[DistroSea: Test drive Linux distros online!](https://distrosea.com) Browser based virtual machines.
+- [DistroSea: Test drive Linux distros online!](https://distrosea.com) Browser based virtual machines.
 
 ## Lab setup
 
