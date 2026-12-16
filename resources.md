@@ -22,6 +22,11 @@ title: Resources
 - [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) for command line practice as a game
 - [Hands on Linux Challenges](https://sadservers.com) Master Linux & DevOps troubleshooting on live servers
 - [Code Academy: Introduction to Linux (4rs)](https://www.codecademy.com/learn/introduction-to-linux) getting familiar with Linux
+- [Code Academy: XK0-006: CompTIA Linux+](https://www.codecademy.com/learn/ext-paths/xk0-006-comptia-linux) Linux+ course (needs paid membership)
+
+
+### Online Virtual Machines
+-[DistroSea: Test drive Linux distros online!](https://distrosea.com) Browser based virtual machines.
 
 ## Lab setup
 
