@@ -8,11 +8,11 @@ title: Resources
 ## Official
 
 - [CompTIA Linux+ certification page](https://www.comptia.org/certifications/linux) for the exam objectives PDF, exam details and vouchers.
-
+- [Official CompTIA Linux+ Student Guide (Exam XK0-005)](Official-CompTIA-LinuxPlus-Student-Guide.pdf) The Official CompTIA Linux+ Student Guide 
 ## Free practice and reference
 ### References
 
-- [Class Student Workbook](assets/pdfs/Student-Workbook-LinuxPlus-XK0-006.pdf) Workbook from MSU Linux+ class
+- [Class Student Lab Guide](assets/pdfs/Student-Workbook-LinuxPlus-XK0-006.pdf) Lab guide from MSU Linux+ class
 - `man` pages on your own system: `man 5 crontab`, `man fstab`, `man systemd.unit`
 - [Arch Wiki](https://wiki.archlinux.org/) for clear explanations of almost every tool, even if you use another distro
 - [Red Hat documentation](https://docs.redhat.com/) for RHEL-family tools like `dnf`, `firewalld` and SELinux
