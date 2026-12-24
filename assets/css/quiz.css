@@ -1,0 +1,37 @@
+:root{--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#c0362c,#ff7b70)}
+#chapters h3{margin-top:24px}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist a{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.qlist a:hover{background:var(--card)}
+.qlist .n,.qlist .s,#quiz .count{color:var(--mute);font-size:15px}
+.qlist .s{text-align:right}
+.card em{font-style:normal;font-weight:700;color:var(--ink)}
+#quiz h1{font-size:clamp(26px,4vw,34px)}
+#quiz h1:focus,#quiz .q:focus{outline:none}
+#quiz .bar{height:8px;border-radius:4px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin:6px 0 20px}
+#quiz .bar i{display:block;height:100%;background:var(--ink)}
+#quiz .q{font-size:20px;font-weight:700;line-height:1.4;margin:0 0 16px}
+#quiz .opts{display:grid;gap:10px}
+#quiz .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;line-height:1.5;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px;cursor:pointer}
+#quiz .opt span{min-width:0;overflow-wrap:anywhere}
+#quiz .opt b{flex:none;width:1.2em}
+#quiz .opt .mark{margin-left:auto;flex:none;font-weight:700;font-size:15px}
+#quiz .opt:hover:not(:disabled){border-color:var(--mute)}
+#quiz .opt[aria-pressed=true]{border-color:var(--ink);background:var(--y);color:var(--yi)}
+#quiz .opt[aria-pressed=true] code{background:#fff6cc;border-color:#e0c040;color:var(--yi)}
+#quiz .opt:disabled{cursor:default}
+#quiz .opt.right{border-color:var(--ok)}
+#quiz .opt.wrong{border-color:var(--bad)}
+#quiz .opt.right .mark,#quiz .good{color:var(--ok)}
+#quiz .opt.wrong .mark,#quiz .no{color:var(--bad)}
+#quiz .opt[aria-pressed=true] .mark{color:var(--yi)}
+#quiz .why{margin:16px 0 0;padding:12px 16px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+#quiz .row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#quiz .btn{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+#quiz .btn.ghost{background:transparent;color:var(--ink)}
+#quiz .btn:disabled{opacity:.4;cursor:default}
+#quiz .total{display:inline-block;background:var(--y);color:var(--yi);border-radius:12px;padding:14px 20px;font-weight:700}
+#quiz .total b{display:block;font-size:44px;line-height:1.1}
+#quiz .miss{border-top:1px solid var(--line);padding:14px 0}
+#quiz .miss p{margin:4px 0}
+#quiz button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
