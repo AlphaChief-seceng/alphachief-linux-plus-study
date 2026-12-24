@@ -1,177 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice quiz · Linux+ Study Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6570,#9aa5b0);--line:light-dark(#dfe3e8,#2a3138);--card:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--yi:#101418;--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#c0362c,#ff7b70)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
-.wrap{max-width:860px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px}
-p{margin:0 0 12px}
-.sub{color:var(--mute);max-width:62ch}
-code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
-code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
-header{border-bottom:1px solid var(--line)}
-.bar{height:8px;background:var(--card);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--ink)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--mute);font-size:14px}
-.q{font-size:clamp(19px,2.4vw,22px);font-weight:700;line-height:1.35;margin:18px 0 18px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
-.opt:hover{border-color:var(--mute)}
-.opt[aria-pressed=true]{border-color:var(--ink);background:var(--y);color:var(--yi)}
-.opt[aria-pressed=true] code{background:#fff6cc;border-color:#e0c040;color:var(--yi)}
-.opt b{flex:none;width:24px;font-family:"JetBrains Mono",monospace}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.btn{font:600 16px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:default}
-.guess{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;color:var(--mute)}
-.guess input{width:20px;height:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:22px}
-.grid button{min-height:40px;font:600 14px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
-.grid button.a{background:var(--card);border-color:var(--mute)}
-.grid button.g{border-style:dashed}
-.grid button.c{outline:2px solid var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
-.big{background:var(--y);color:var(--yi);border-radius:12px;padding:22px}
-.big .n{font-size:64px;font-weight:800;line-height:1}
-.big .l{font-weight:600}
-.dom{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
-@media(max-width:520px){.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1/-1;order:3}}
-.dom .bar{height:14px}
-.dom .w{color:var(--mute);font-size:13px}
-.dom.weak .bar i{background:var(--bad)}
-.pct{text-align:right;font-weight:700;font-family:"JetBrains Mono",monospace}
-.miss{border-top:1px solid var(--line);padding:16px 0}
-.miss .t{font-weight:700;margin-bottom:6px}
-.tag{display:inline-block;font-size:13px;color:var(--mute);margin-bottom:4px}
-.yours{color:var(--bad)}.right{color:var(--ok)}
-.note{font-size:14px;color:var(--mute)}
-pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-x:auto}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
-</style>
-</head>
-<body>
-<header class="band"><div class="wrap">
-<p style="margin:0 0 10px;font-size:15px"><a href="../" style="color:inherit">← Back to Linux+ Study Hub</a></p>
-<h1>Linux+ diagnostic test</h1>
-<p class="sub">40 questions, 8 from each XK0-006 domain, mixed together like the real exam. Budget about 40 minutes. Tick “I guessed” whenever you are not sure, so lucky guesses count as weak spots too.</p>
-</div></header>
-<main class="band"><div class="wrap" id="app"></div></main>
-<script>
-{
-const D={SM:["System Management",23],SU:["Services and User Management",20],SEC:["Security",18],AU:["Automation, Orchestration, Scripting",17],TS:["Troubleshooting",22]};
-const LAB={SM:'<a href="../notes/system-management/">System Management notes</a>',SU:'<a href="../notes/services-users/">Services and Users notes</a>',SEC:'<a href="../notes/security/">Security notes</a>',AU:'<a href="../notes/automation/">Automation and Scripting notes</a>',TS:'<a href="../notes/troubleshooting/">Troubleshooting notes</a>'};
-// [domain, question, options[], correct index, explanation]
-const Q=[
-["SM","A new disk appears as <code>/dev/nvme1n1</code>. Which command shows its partitions, sizes and mount points as a tree?",["<code>lsblk</code>","<code>blkid</code>","<code>df -h</code>","<code>mount</code>"],0,"<code>lsblk</code> lists every block device as a tree with size, type and mount point. <code>blkid</code> shows UUIDs and filesystem types, and <code>df</code> shows only mounted filesystems."],
-["SU","Add existing user <code>bob</code> to the <code>wheel</code> group without removing him from his other groups.",["<code>usermod -G wheel bob</code>","<code>usermod -aG wheel bob</code>","<code>useradd -G wheel bob</code>","<code>groupadd wheel bob</code>"],1,"<code>-a</code> means append. Without it, <code>usermod -G</code> replaces all supplementary groups with only the ones listed."],
-["SEC","Users must be able to create files in <code>/shared</code>, but delete only their own. Which mode fits?",["<code>chmod 2777 /shared</code>","<code>chmod 4755 /shared</code>","<code>chmod 1777 /shared</code>","<code>chmod 0777 /shared</code>"],2,"The sticky bit (1) on a directory means only the file's owner, the directory owner or root can delete a file. This is how <code>/tmp</code> works. 2 is SGID and 4 is SUID."],
-["AU","In Bash, which variable holds the exit status of the last command?",["<code>$$</code>","<code>$!</code>","<code>$#</code>","<code>$?</code>"],3,"<code>$?</code> is the last exit status (0 means success). <code>$$</code> is the shell's PID, <code>$!</code> the last background PID, <code>$#</code> the number of arguments."],
-["TS","Writes fail with “No space left on device”, but <code>df -h</code> shows the filesystem is only 40% full. What do you check next?",["<code>df -i</code>","<code>free -m</code>","<code>fsck -y</code>","<code>du -sh /</code>"],0,"The filesystem has run out of inodes, usually from millions of tiny files. <code>df -i</code> shows inode use. Free blocks do not help if no inodes are left."],
-["SM","You ran <code>lvextend -L +10G /dev/vg0/data</code> on an ext4 volume, but <code>df -h</code> still shows the old size. What is the next step?",["<code>xfs_growfs /dev/vg0/data</code>","<code>resize2fs /dev/vg0/data</code>","<code>pvresize /dev/vg0/data</code>","<code>e2fsck -f /dev/vg0/data</code>"],1,"Extending the LV does not grow the filesystem. ext2/3/4 grow with <code>resize2fs</code>, XFS with <code>xfs_growfs</code>. Next time, <code>lvextend -r</code> does both in one step."],
-["SU","A service must start now and also at every boot. Which single command does both?",["<code>systemctl start nginx</code>","<code>systemctl unmask nginx</code>","<code>systemctl enable --now nginx</code>","<code>systemctl daemon-reload nginx</code>"],2,"<code>enable</code> creates the boot-time symlink and <code>--now</code> also starts it. <code>start</code> alone does not survive a reboot."],
-["SEC","On RHEL, Apache gets “403 Forbidden” for files in a new directory <code>/web</code>. Unix permissions are correct. What is the proper fix?",["<code>setenforce 0</code>","<code>chmod -R 777 /web</code>","<code>chcon -t httpd_sys_content_t /web</code> only","<code>semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\"</code> then <code>restorecon -Rv /web</code>"],3,"SELinux blocks httpd from files without the right type. <code>semanage fcontext</code> records the rule persistently and <code>restorecon</code> applies it. <code>chcon</code> works only until the next relabel, and <code>setenforce 0</code> disables protection."],
-["AU","What does <code>if [ -f /etc/app.conf ]</code> test?",["The path exists and is a regular file","The path is a directory","The file is readable","The file is not empty"],0,"<code>-f</code> is a regular file, <code>-d</code> a directory, <code>-r</code> readable, <code>-s</code> non-empty, <code>-e</code> exists of any type."],
-["TS","You deleted a 20 GB log file, but <code>df</code> still shows the space as used. Why?",["The filesystem needs <code>fsck</code>","A running process still has the file open","The journal has not flushed yet","Deleted files go to a trash folder"],1,"Space is freed only when the last open handle closes. Find it with <code>lsof +L1</code> (or <code>lsof | grep deleted</code>) and restart that process. Truncating with <code>&gt; file</code> instead of deleting avoids this."],
-["SM","Which RAID level stripes data with distributed parity, needs at least 3 disks and survives one disk failure?",["RAID 0","RAID 1","RAID 5","RAID 10"],2,"RAID 5 uses distributed parity (minimum 3 disks, tolerates 1 failure). RAID 6 uses double parity (minimum 4, tolerates 2). RAID 0 has no redundancy and RAID 1 mirrors."],
-["SU","What does this crontab entry do? <code>30 2 * * 1 /usr/local/bin/backup.sh</code>",["Runs every 30 minutes on day 2","Runs at 2:30 AM on the 1st of each month","Runs at 2:30 PM every Monday","Runs at 2:30 AM every Monday"],3,"The fields are minute, hour, day of month, month, day of week. Hour 2 is 2 AM, and day of week 1 is Monday (0 and 7 are Sunday)."],
-["SEC","Which firewalld command opens HTTPS so it survives a reboot and takes effect now?",["<code>firewall-cmd --permanent --add-service=https</code> then <code>firewall-cmd --reload</code>","<code>firewall-cmd --add-service=https</code>","<code>iptables -A INPUT -p tcp --dport 443 -j ACCEPT</code>","<code>ufw allow 443</code>"],0,"<code>--permanent</code> writes the config but does not change the running rules until <code>--reload</code>. Without <code>--permanent</code> the rule is lost on reload or reboot."],
-["AU","<code>./deploy.sh</code> returns “Permission denied”. The script starts with <code>#!/bin/bash</code>. What fixes it?",["<code>chown root deploy.sh</code>","<code>chmod +x deploy.sh</code>","<code>source ~/.bashrc</code>","<code>export PATH=$PATH:.</code>"],1,"Running a script by path needs the execute bit. Alternatively <code>bash deploy.sh</code> runs it without the bit."],
-["TS","A host can <code>ping 8.8.8.8</code> but <code>ping google.com</code> fails with “unknown host”. Where is the problem?",["Default gateway","Network interface is down","Name resolution (<code>/etc/resolv.conf</code>, DNS server)","Host firewall blocks ICMP"],2,"Reaching an IP proves routing and the gateway work. Failing on a name points to DNS: check <code>/etc/resolv.conf</code>, <code>resolvectl status</code>, and test with <code>dig google.com</code>."],
-["SM","Which file do you edit on RHEL to change kernel boot parameters, before regenerating the GRUB config?",["<code>/boot/grub2/grub.cfg</code>","<code>/etc/sysctl.conf</code>","<code>/etc/modprobe.d/kernel.conf</code>","<code>/etc/default/grub</code>"],3,"Edit <code>GRUB_CMDLINE_LINUX</code> in <code>/etc/default/grub</code>, then run <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code> (or use <code>grubby</code>). Never hand-edit the generated grub.cfg."],
-["SU","A process ignores <code>kill PID</code>. Which signal ends it and cannot be caught or ignored?",["SIGKILL (9)","SIGTERM (15)","SIGHUP (1)","SIGINT (2)"],0,"SIGKILL cannot be caught, so the process gets no chance to clean up. Plain <code>kill</code> sends SIGTERM (15), which a program may handle or ignore. SIGHUP often means “reload config”."],
-["SEC","Which <code>/etc/ssh/sshd_config</code> line blocks direct root logins over SSH?",["<code>AllowRoot no</code>","<code>PermitRootLogin no</code>","<code>DenyUsers all</code>","<code>RootLogin disabled</code>"],1,"<code>PermitRootLogin no</code>, then restart sshd. Pair it with <code>PasswordAuthentication no</code> once key login works."],
-["AU","Which is the correct way to loop over every argument passed to a Bash script, keeping arguments that contain spaces intact?",["<code>for a in $*</code>","<code>for a in $@</code>","<code>for a in \"$@\"</code>","<code>for a in $#</code>"],2,"Quoted <code>\"$@\"</code> expands each argument as its own word. Unquoted <code>$@</code> or <code>$*</code> splits arguments on spaces."],
-["TS","A server can reach hosts on its own subnet but nothing beyond it. What do you check first?",["<code>/etc/hosts</code>","<code>dmesg</code>","MTU size","The default route, with <code>ip route</code>"],3,"Off-subnet traffic needs a default gateway. <code>ip route</code> should show a line starting with <code>default via</code>. Add it persistently with <code>nmcli con mod ... ipv4.gateway</code>."],
-["SM","Make <code>net.ipv4.ip_forward=1</code> persist across reboots.",["Put it in a file under <code>/etc/sysctl.d/</code> and run <code>sysctl --system</code>","<code>echo 1 &gt; /proc/sys/net/ipv4/ip_forward</code>","<code>modprobe ip_forward</code>","Add it to <code>/etc/default/grub</code>"],0,"Files in <code>/etc/sysctl.d/</code> (or <code>/etc/sysctl.conf</code>) load at boot. Writing to <code>/proc/sys</code> or <code>sysctl -w</code> changes only the running kernel."],
-["SU","You edited <code>/etc/systemd/system/app.service</code>. What must you run before restarting it?",["<code>systemctl reload app</code>","<code>systemctl daemon-reload</code>","<code>systemctl reset-failed</code>","<code>systemctl isolate app</code>"],1,"systemd caches unit files. <code>daemon-reload</code> rereads them. <code>reload</code> asks the service itself to reload its own config, which is different."],
-["SEC","Give user <code>alice</code> read-only access to <code>report.txt</code> without changing its owner, group or mode bits.",["<code>chmod o+r report.txt</code>","<code>chown alice report.txt</code>","<code>setfacl -m u:alice:r report.txt</code>","<code>usermod -aG report alice</code>"],2,"An ACL adds a per-user entry. Check with <code>getfacl</code>. A <code>+</code> at the end of the <code>ls -l</code> permissions shows a file has an ACL."],
-["AU","You committed locally on <code>main</code>. Which command sends those commits to the remote named <code>origin</code>?",["<code>git pull origin main</code>","<code>git fetch origin</code>","<code>git commit --amend</code>","<code>git push origin main</code>"],3,"<code>push</code> uploads. <code>fetch</code> downloads without merging, and <code>pull</code> is fetch plus merge (or rebase)."],
-["TS","Load average is 8.0 on a 2-CPU server, but <code>top</code> shows CPUs mostly idle with a high <code>wa</code> value. What is the likely bottleneck?",["Disk I/O; check with <code>iostat -x</code>","CPU-bound process","Network latency","Too little swap"],0,"<code>wa</code> is time CPUs spend waiting for I/O. Processes stuck in uninterruptible disk wait (state D) still count toward load. <code>iostat -x</code> and <code>iotop</code> find the busy device."],
-["SM","Which command creates a gzip-compressed archive of <code>/etc</code> that keeps file permissions?",["<code>tar -xzpf etc.tar.gz /etc</code>","<code>tar -czpf etc.tar.gz /etc</code>","<code>gzip -r /etc</code>","<code>cpio -i &lt; /etc</code>"],1,"<code>c</code> create, <code>z</code> gzip, <code>p</code> preserve permissions, <code>f</code> file name. <code>x</code> extracts. Use <code>j</code> for bzip2 and <code>J</code> for xz."],
-["SU","On RHEL, <code>dig</code> is not installed. Which command tells you which package provides it?",["<code>rpm -qf /usr/bin/dig</code>","<code>rpm -qa dig</code>","<code>dnf provides /usr/bin/dig</code>","<code>dpkg -S /usr/bin/dig</code>"],2,"<code>dnf provides</code> (or <code>whatprovides</code>) searches the repositories. <code>rpm -qf</code> works only for files already installed, and <code>dpkg -S</code> is Debian."],
-["SEC","Which tool encrypts a whole partition at rest on Linux?",["<code>gpg -c</code>","<code>openssl enc</code>","<code>ssh-keygen</code>","<code>cryptsetup luksFormat</code>"],3,"LUKS via <code>cryptsetup luksFormat</code>, then <code>luksOpen</code> to map it under <code>/dev/mapper</code>; persist with <code>/etc/crypttab</code>. GPG encrypts individual files."],
-["AU","Running the same Ansible playbook a second time reports no changes. What property is this?",["Idempotence","Immutability","Orchestration","Configuration drift"],0,"Idempotent tasks describe a desired state and act only when the system differs from it. Drift is the opposite problem: systems slowly moving away from their intended config."],
-["TS","Right after a kernel update, the server panics during boot. What is the fastest way to get it running again?",["Reinstall the OS","Pick the previous kernel from the GRUB menu","Boot rescue media and run <code>fsck</code>","Comment out every line in <code>/etc/fstab</code>"],1,"GRUB keeps older kernels. Boot the last good one, then fix or remove the new one, and set the default with <code>grubby --set-default</code>."],
-["SM","Which nmcli command sets a persistent static IPv4 address on connection <code>eth0</code>?",["<code>ip addr add 192.168.1.50/24 dev eth0</code>","<code>hostnamectl set-ip 192.168.1.50</code>","<code>nmcli con mod eth0 ipv4.addresses 192.168.1.50/24 ipv4.method manual</code> then <code>nmcli con up eth0</code>","<code>ifconfig eth0 192.168.1.50 netmask 255.255.255.0</code>"],2,"nmcli changes the saved connection profile, and <code>con up</code> applies it. <code>ip addr add</code> and <code>ifconfig</code> change only the running state."],
-["SU","Which Podman command runs nginx in the background with host port 8080 forwarded to container port 80?",["<code>podman run -p 80:8080 nginx</code>","<code>podman run -d -v 8080:80 nginx</code>","<code>podman run --expose 8080 nginx</code>","<code>podman run -d -p 8080:80 nginx</code>"],3,"<code>-p host:container</code> and <code>-d</code> detaches. <code>-v</code> mounts volumes. Podman is daemonless and can run rootless, a common exam contrast with Docker."],
-["SEC","Where do you configure account lockout after several failed login attempts?",["PAM, with <code>pam_faillock</code>","<code>MaxAuthTries</code> in sshd_config","<code>/etc/login.defs</code>","<code>/etc/securetty</code>"],0,"<code>pam_faillock</code> (configured in <code>/etc/security/faillock.conf</code>) locks accounts. <code>MaxAuthTries</code> only drops one SSH connection after N attempts; it does not lock the account."],
-["AU","Ansible playbooks are written in which format?",["JSON","YAML","Ruby DSL","HCL"],1,"Ansible uses YAML and is agentless over SSH. Puppet uses its own Ruby-based DSL and usually an agent. HCL is Terraform's language."],
-["TS","A web app answers <code>curl localhost:8080</code> on the server, but remote clients time out. What do you check?",["Whether the app is running","Disk space","The listen address with <code>ss -tlnp</code> and the firewall rules","The DNS server"],2,"If it works locally the app runs. Either it listens only on 127.0.0.1 (visible in <code>ss -tlnp</code>) or the firewall drops the port. A timeout often means a firewall drop; “connection refused” means nothing listens there."],
-["SEC","Which octal mode gives the owner read/write, the group read, and others nothing?",["644","600","750","640"],3,"r=4, w=2, x=1. Owner 6 (rw), group 4 (r), others 0. 644 would let everyone read it."],
-["SU","Force user <code>dana</code> to change their password at next login.",["<code>chage -d 0 dana</code>","<code>passwd -l dana</code>","<code>chage -E 0 dana</code>","<code>usermod -L dana</code>"],0,"Setting the last-change date to 0 forces a change. <code>passwd -l</code> and <code>usermod -L</code> lock the account, and <code>chage -E 0</code> expires it."],
-["AU","In Python, which is the cleanest way to read a log file line by line and close it automatically?",["<code>f = open('app.log'); data = f.read()</code>","<code>with open('app.log') as f:</code> then <code>for line in f:</code>","<code>os.system('cat app.log')</code>","<code>import app.log</code>"],1,"A <code>with</code> block closes the file even on errors, and iterating the file object reads one line at a time without loading it all into memory."],
-["TS","<code>dmesg</code> shows “Out of memory: Killed process 4121 (java)”. What happened?",["The disk filled up","A user ran <code>kill -9</code>","The kernel OOM killer ended the process because RAM and swap ran out","SELinux denied the process"],2,"The OOM killer picks a large process when memory is exhausted. Check <code>free -h</code>, find the memory hog, add RAM or swap, or limit the service (for example <code>MemoryMax=</code> in its unit)."],
-["SM","Which FHS directory is meant for optional add-on application packages from third parties?",["<code>/srv</code>","<code>/var</code>","<code>/etc</code>","<code>/opt</code>"],3,"<code>/opt</code> holds add-on packages. <code>/srv</code> is data served by the system, <code>/var</code> variable data such as logs and spools, and <code>/etc</code> configuration."]
-];
-const N=Q.length,K="lpx-diag-v1";
-// deterministic option shuffle per question
-const ord=Q.map((q,i)=>{let s=i*9301+49297,a=q[2].map((_,j)=>j);for(let j=a.length-1;j>0;j--){s=(s*9301+49297)%233280;const r=Math.floor(s/233280*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a});
-let S;
-function load(d){S=Object.assign({i:0,a:Array(N).fill(null),g:Array(N).fill(false),done:false},d||{});if(!S.a||S.a.length!==N){S.a=Array(N).fill(null);S.g=Array(N).fill(false)}}
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-const app=document.getElementById("app");
-function test(){
- const i=S.i,q=Q[i],ans=S.a.filter(x=>x!==null).length;
- app.innerHTML=`<div class="top"><span>Question ${i+1} of ${N}</span><span>${ans} answered</span></div>
- <div class="bar"><i style="width:${ans/N*100}%"></i></div>
- <div class="q" id="qt">${q[1]}</div>
- <div class="opts">${ord[i].map((o,k)=>`<button class="opt" data-o="${o}" aria-pressed="${S.a[i]===o}"><b>${"ABCD"[k]}</b><span>${q[2][o]}</span></button>`).join("")}</div>
- <div class="row"><label class="guess"><input type="checkbox" id="gs" ${S.g[i]?"checked":""}> I guessed</label></div>
- <div class="row"><button class="btn ghost" id="pv" ${i?"":"disabled"}>Previous</button><button class="btn ghost" id="nx" ${i<N-1?"":"disabled"}>Next</button><button class="btn" id="fin">Finish and score</button></div>
- <div class="grid">${Q.map((_,j)=>`<button data-j="${j}" class="${S.a[j]!==null?"a":""} ${S.g[j]?"g":""} ${j===i?"c":""}" aria-label="Go to question ${j+1}">${j+1}</button>`).join("")}</div>
- <p class="note" style="margin-top:12px">Shaded numbers are answered; dashed ones are marked as guesses.</p>`;
- app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.a[i]=+b.dataset.o;save();if(i<N-1){S.i++;save()}test()});
- document.getElementById("gs").onchange=e=>{S.g[i]=e.target.checked;save();test()};
- document.getElementById("pv").onclick=()=>{S.i--;save();test()};
- document.getElementById("nx").onclick=()=>{S.i++;save();test()};
- document.getElementById("fin").onclick=()=>{const left=N-ans;if(left&&!document.getElementById("fin").dataset.sure){const f=document.getElementById("fin");f.dataset.sure=1;f.textContent=`${left} unanswered. Score anyway?`;return}S.done=true;save();res();scrollTo(0,0)};
- app.querySelectorAll(".grid button").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;save();test()});
-}
-function strip(h){const t=document.createElement("div");t.innerHTML=h;return t.textContent}
-function res(){
- const st={};for(const k in D)st[k]={c:0,sure:0,n:0};
- Q.forEach((q,i)=>{const s=st[q[0]];s.n++;if(S.a[i]===q[3]){s.c++;if(!S.g[i])s.sure++}});
- const tot=Q.filter((q,i)=>S.a[i]===q[3]).length;
- let w=0;for(const k in D)w+=st[k].c/st[k].n*D[k][1];
- const scaled=Math.round(100+w/100*800);
- const ks=Object.keys(D).sort((a,b)=>st[a].sure/st[a].n-st[b].sure/st[b].n);
- const weak=ks.filter(k=>st[k].sure/st[k].n<.75);
- const miss=Q.map((q,i)=>i).filter(i=>S.a[i]!==Q[i][3]||S.g[i]);
- const sum=`Linux+ diagnostic: ${tot}/${N} correct, weighted ${Math.round(w)}%\n`+ks.map(k=>`${D[k][0]}: ${st[k].c}/${st[k].n} correct, ${st[k].sure}/${st[k].n} confident`).join("\n")+`\nMissed or guessed: ${miss.map(i=>i+1).join(", ")||"none"}`;
- app.innerHTML=`<div class="hero"><div class="big"><div class="n">${tot}/${N}</div><div class="l">correct, ${Math.round(w)}% weighted by exam domain</div><p style="margin:10px 0 0;font-size:14px">Rough guide only: about ${scaled} on the 100 to 900 scale (720 passes). A practice score of 80%+ is a comfortable margin.</p></div>
- <div><h2>${weak.length?`Focus first on ${D[weak[0]][0]}`:"No domain below 75% confident"}</h2>
- ${ks.map(k=>{const p=Math.round(st[k].sure/st[k].n*100);return `<div class="dom ${p<75?"weak":""}"><div>${D[k][0]}<br><span class="w">${D[k][1]}% of exam · ${st[k].c}/${st[k].n} right</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="pct">${p}%</div></div>`}).join("")}
- <p class="note">Bars show answers that were right <em>and</em> not guessed. Red is under 75%.</p></div></div>
- ${weak.length?`<h2 style="margin-top:28px">What to practise</h2><ul>${weak.map(k=>`<li><strong>${D[k][0]}</strong>: read the ${LAB[k]} and practise the commands in a lab VM.</li>`).join("")}</ul>`:""}
- <h2 style="margin-top:28px">Your results</h2>
- <p>Copy this to share with your study group or to compare after your next attempt.</p>
- <pre id="sum"></pre><div class="row" style="margin-top:0"><button class="btn" id="cp">Copy results</button><button class="btn ghost" id="rv">Back to answers</button><button class="btn ghost" id="rs">Start over</button></div>
- <h2 style="margin-top:28px">Review: ${miss.length} missed or guessed</h2>
- ${miss.map(i=>{const q=Q[i],y=S.a[i];return `<div class="miss"><span class="tag">Q${i+1} · ${D[q[0]][0]}${S.g[i]&&y===q[3]?" · right, but guessed":""}</span><div class="t">${q[1]}</div>
- ${y!==q[3]?`<div class="yours">Your answer: ${y===null?"none":q[2][y]}</div>`:""}<div class="right">Correct: ${q[2][q[3]]}</div><p style="margin-top:6px">${q[4]}</p></div>`}).join("")||"<p>Nothing to review. Nice work.</p>"}`;
- document.getElementById("sum").textContent=sum;
- document.getElementById("cp").onclick=async e=>{try{await navigator.clipboard.writeText(sum);e.target.textContent="Copied"}catch(x){e.target.textContent="Select the text above and copy it"}};
- document.getElementById("rv").onclick=()=>{S.done=false;save();test()};
- document.getElementById("rs").onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent="Erase all answers?";return}load({});save();test()};
-}
-function start(d){let x=d&&d.a?d:null;if(!x){try{x=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}}load(x);S.done?res():test()}
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-</script>
-</body>
-</html>
+---
+layout: default
+title: Quizzes
+description: Interactive Linux+ (XK0-006) quizzes for every study guide chapter.
+---
+<link rel="stylesheet" href="{{ '/assets/css/quiz.css' | relative_url }}">
+<h1>Quizzes</h1>
+<p class="lead">An assessment test, a quiz for each of the 31 study guide chapters, and mixed practice. Your scores are saved in this browser only.</p>
+
+<h2>Start here</h2>
+<div class="cards">
+  <a class="card" href="play/?quiz=assessment"><b>Assessment test</b><span>56 questions across the whole study guide. <em data-score="assessment"></em></span></a>
+  <a class="card" href="diagnostic/"><b>Diagnostic test</b><span>40 questions, scored by exam domain to show your weakest one.</span></a>
+  <a class="card" href="play/?quiz=mixed"><b>Mixed practice</b><span>90 questions picked at random from all the quizzes. New set each time. <em data-score="mixed"></em></span></a>
+</div>
+
+<h2>Chapter quizzes</h2>
+<div id="chapters"><p>Loading the quiz list. If nothing appears, turn on JavaScript.</p></div>
+
+<p class="mute">These questions are original wording that covers the same topics as the CompTIA Linux+ Study Guide, Sixth Edition. They are not copied from the book or from the real exam.</p>
+<script src="{{ '/assets/js/quiz-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>
