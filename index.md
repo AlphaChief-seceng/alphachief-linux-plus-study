@@ -13,6 +13,7 @@ title: Home
   <a class="card" href="{{ '/cheatsheet/' | relative_url }}"><b>Cheat sheet</b><span>The commands you need to know cold, on one page.</span></a>
   <a class="card" href="{{ '/lab-setup/' | relative_url }}"><b>Build your lab</b><span>Never used a virtual machine? Set one up on Windows, step by step.</span></a>
   <a class="card" href="{{ '/quiz/' | relative_url }}"><b>Quizzes</b><span>An assessment test, 31 chapter quizzes and mixed practice, with explanations.</span></a>
+  <a class="card" href="{{ '/podcast/' | relative_url }}"><b>Podcast</b><span>31 short episodes, one per chapter, for the commute or the gym.</span></a>
 </div>
 
 ## The exam at a glance
